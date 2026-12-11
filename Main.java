@@ -12,7 +12,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public class Main {
-    static final int PORT = 8080;
+    static final int PORT = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
     static final Map<String, Session> SESSIONS = new ConcurrentHashMap<>();
     record Session(int userId, String name, String role) {}
 
